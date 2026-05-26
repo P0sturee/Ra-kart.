@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RA Kart Curitiba</title>
+<meta name="description" content="RA Kart Curitiba - Sinta a adrenalina da velocidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+width:8px;
+}
+
+body::-webkit-scrollbar-thumb{
+background:#ff2a2a;
+border-radius:10px;
+}
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop') center/cover;
+filter:brightness(0.35);
+transform:scale(1.05);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.9));
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:900px;
+padding:20px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(3rem,8vw,6rem);
+font-weight:900;
+line-height:1;
+margin-bottom:20px;
+text-shadow:0 0 25px rgba(255,0,0,0.5);
+}
+
+.hero p{
+font-size:1.2rem;
+opacity:.85;
+max-width:700px;
+margin:auto;
+line-height:1.7;
+}
+
+.buttons{
+margin-top:35px;
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.btn-primary{
+background:#ff1f1f;
+color:white;
+box-shadow:0 0 25px rgba(255,0,0,.45);
+}
+
+.btn-primary:hover{
+transform:translateY(-5px);
+background:#ff4040;
+}
+
+.btn-secondary{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+color:white;
+}
+
+.btn-secondary:hover{
+background:rgba(255,255,255,.12);
+transform:translateY(-5px);
+}
+
+.nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+transition:.4s;
+}
+
+.nav.scrolled{
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(12px);
+}
+
+.logo{
+font-family:'Orbitron',sans-serif;
+font-size:1.4rem;
+font-weight:900;
+color:#fff;
+}
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+font-size:2.8rem;
+font-family:'Orbitron',sans-serif;
+margin-bottom:20px;
+text-align:center;
+}
+
+.section-sub{
+max-width:760px;
+margin:0 auto 70px;
+text-align:center;
+opacity:.7;
+line-height:1.8;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+padding:35px;
+border-radius:24px;
+transition:.45s;
+backdrop-filter:blur(12px);
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:#ff2a2a;
+box-shadow:0 0 30px rgba(255,0,0,.2);
+}
+
+.card h3{
+margin:20px 0 10px;
+font-size:1.3rem;
+}
+
+.card p{
+opacity:.75;
+line-height:1.7;
+}
+
+.icon{
+font-size:2rem;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:24px;
+transition:.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+box-shadow:0 0 25px rgba(255,0,0,.3);
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:50px;
+margin-top:50px;
+flex-wrap:wrap;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h2{
+font-size:3rem;
+color:#ff2a2a;
+font-family:'Orbitron',sans-serif;
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.testimonial{
+background:rgba(255,255,255,.04);
+padding:30px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.stars{
+color:#ffcc00;
+font-size:1.2rem;
+margin-bottom:15px;
+}
+
+.cta{
+position:relative;
+text-align:center;
+overflow:hidden;
+}
+
+.cta::before{
+content:'';
+position:absolute;
+inset:0;
+background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop') center/cover;
+filter:brightness(.25);
+transform:scale(1.05);
+}
+
+.cta-content{
+position:relative;
+z-index:2;
+padding:80px 20px;
+}
+
+.cta h2{
+font-size:3rem;
+font-family:'Orbitron',sans-serif;
+margin-bottom:20px;
+}
+
+footer{
+padding:60px 8%;
+background:#020202;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.footer-grid p{
+opacity:.75;
+line-height:1.8;
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+border-radius:50%;
+background:#25d366;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.8rem;
+text-decoration:none;
+color:white;
+box-shadow:0 0 25px rgba(37,211,102,.5);
+z-index:999;
+animation:pulse 2s infinite;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:3rem;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+.cta h2{
+font-size:2.2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav" id="navbar">
+<div class="logo">RA KART</div>
+</nav>
+
+<header class="hero">
+<div class="overlay"></div>
+
+<div class="hero-content">
+<h1>Sinta a adrenalina da velocidade</h1>
+
+<p>
+Experimente corridas emocionantes, estrutura premium e uma experiência racing inesquecível no RA Kart Curitiba.
+</p>
+
+<div class="buttons">
+<a href="https://wa.me/5541998056466" class="btn btn-primary">Reservar agora</a>
+<a href="#sobre" class="btn btn-secondary">Conhecer pista</a>
+</div>
+</div>
+</header>
+
+<section id="sobre" class="reveal">
+<h2 class="section-title">RA Kart Curitiba</h2>
+
+<p class="section-sub">
+Kartódromo moderno localizado em Curitiba - PR, com ambiente completo, restaurante e experiências emocionantes para amigos, famílias e eventos.
+</p>
+
+<div class="cards">
+<div class="card">
+<div class="icon">🏎️</div>
+<h3>Pista Profissional</h3>
+<p>Estrutura moderna e emocionante para acelerar com segurança.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔥</div>
+<h3>Experiência Racing</h3>
+<p>Adrenalina, velocidade e diversão em alto nível.</p>
+</div>
+
+<div class="card">
+<div class="icon">🍔</div>
+<h3>Restaurante</h3>
+<p>Ambiente completo para curtir antes e depois das corridas.</p>
+</div>
+
+<div class="card">
+<div class="icon">👥</div>
+<h3>Eventos e Grupos</h3>
+<p>Ideal para aniversários, amigos e eventos corporativos.</p>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<h2>4.5★</h2>
+<p>Avaliação Google</p>
+</div>
+
+<div class="stat">
+<h2>1.6K+</h2>
+<p>Avaliações</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Adrenalina</p>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="section-title">Experiências</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Corridas de Kart</h3>
+<p>Velocidade e competição em uma pista emocionante.</p>
+</div>
+
+<div class="card">
+<h3>Eventos Corporativos</h3>
+<p>Experiência diferenciada para equipes e empresas.</p>
+</div>
+
+<div class="card">
+<h3>Aniversários</h3>
+<p>Comemore com adrenalina e diversão.</p>
+</div>
+
+<div class="card">
+<h3>Campeonatos</h3>
+<p>Dispute corridas emocionantes em clima profissional.</p>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="section-title">Galeria</h2>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop">
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="section-title">Avaliações</h2>
+
+<div class="testimonials">
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Experiência incrível e muita adrenalina."</p>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Melhor kart de Curitiba. Estrutura excelente."</p>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Ambiente top e atendimento muito bom."</p>
+</div>
+</div>
+</section>
+
+<section class="cta reveal">
+<div class="cta-content">
+<h2>Pronto para acelerar?</h2>
+
+<p style="max-width:700px;margin:auto;opacity:.8;line-height:1.8;">
+Viva uma experiência racing premium com muita velocidade e emoção.
+</p>
+
+<div class="buttons" style="margin-top:40px;">
+<a href="https://wa.me/5541998056466" class="btn btn-primary">Reservar via WhatsApp</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>RA Kart Curitiba</h3>
+<p>Velocidade, adrenalina e diversão em um dos melhores kartódromos de Curitiba.</p>
+</div>
+
+<div>
+<h3>Contato</h3>
+<p>
+📍 BR-116, 15560 - Novo Mundo<br><br>
+📞 (41) 99805-6466
+</p>
+</div>
+
+<div>
+<h3>Horário</h3>
+<p>Abre às 17:00</p>
+</div>
+</div>
+
+<p style="margin-top:50px;opacity:.5;text-align:center;">
+© 2026 RA Kart Curitiba - Todos os direitos reservados.
+</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5541998056466">💬</a>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+reveals.forEach(reveal => {
+const windowHeight = window.innerHeight;
+const revealTop = reveal.getBoundingClientRect().top;
+const revealPoint = 120;
+
+if(revealTop < windowHeight - revealPoint){
+reveal.classList.add('active');
+}
+});
+});
+
+window.addEventListener('scroll', () => {
+const nav = document.getElementById('navbar');
+
+if(window.scrollY > 50){
+nav.classList.add('scrolled');
+}else{
+nav.classList.remove('scrolled');
+}
+});
+</script>
+
+</body>
+</html>
